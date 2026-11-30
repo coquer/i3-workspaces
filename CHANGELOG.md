@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/coquer/i3-workspaces/compare/v1.0.1...v1.0.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* refresh monitors on workspace events ([0e6cc79](https://github.com/coquer/i3-workspaces/commit/0e6cc798977563eb69e456c3272a47b8696e2782))
+
 ## [1.0.1](https://github.com/coquer/i3-workspaces/compare/v1.0.0...v1.0.1) (2026-11-17)
 
 
