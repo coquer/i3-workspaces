@@ -59,12 +59,16 @@ BarWidget {
   // --- keeping Hyprland's view fresh -----------------------------------------
   property int revision: 0
 
-  readonly property var workspaceEvents: ["workspace", "workspacev2", "createworkspace", "createworkspacev2", "destroyworkspace", "destroyworkspacev2", "moveworkspace", "moveworkspacev2", "focusedmon", "urgent"]
+  readonly property var workspaceEvents: ["workspace", "workspacev2", "createworkspace", "createworkspacev2", "destroyworkspace", "destroyworkspacev2", "moveworkspace", "moveworkspacev2", "changeworkspaceid", "focusedmon", "urgent"]
 
   Connections {
     target: Hyprland
     function onRawEvent(event) {
       if (root.workspaceEvents.indexOf(event.name) !== -1) {
+        // Quickshell credits every switch to the focused monitor and misses
+        // the workspace a monitor falls back to when its own moves away, so
+        // re-read monitors too, not just workspaces.
+        Hyprland.refreshMonitors()
         Hyprland.refreshWorkspaces()
         root.revision++
       }
